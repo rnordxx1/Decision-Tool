@@ -1,0 +1,16 @@
+{
+  "crons": [
+    { "path": "/api/keep-awake", "schedule": "0 0 * * *" },
+    { "path": "/api/keep-awake", "schedule": "0 2 * * *" },
+    { "path": "/api/keep-awake", "schedule": "0 4 * * *" },
+    { "path": "/api/keep-awake", "schedule": "0 6 * * *" },
+    { "path": "/api/keep-awake", "schedule": "0 8 * * *" },
+    { "path": "/api/keep-awake", "schedule": "0 10 * * *" },
+    { "path": "/api/keep-awake", "schedule": "0 12 * * *" },
+    { "path": "/api/keep-awake", "schedule": "0 14 * * *" },
+    { "path": "/api/keep-awake", "schedule": "0 16 * * *" },
+    { "path": "/api/keep-awake", "schedule": "0 18 * * *" },
+    { "path": "/api/keep-awake", "schedule": "0 20 * * *" },
+    { "path": "/api/keep-awake", "schedule": "0 22 * * *" }
+  ]
+}
