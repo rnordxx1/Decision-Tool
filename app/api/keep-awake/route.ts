@@ -18,12 +18,13 @@ export async function GET() {
       .from('hns_responses_v2')
       .select('id', { count: 'exact' })
       .limit(1)
-    // An empty table is fine: rows are deleted after 24 months. A missing count
-    // is not: it means the database did not really answer.
-    if (!error && typeof count === 'number') {
+    // Zero rows counts as a failure too. Nothing is old enough to be deleted before
+    // September 2028, so a zero would mean this app's key cannot see the rows, and
+    // then it could not save new ones either.
+    if (!error && typeof count === 'number' && count > 0) {
       return NextResponse.json({ ok: true }, { headers })
     }
-    console.error('keep-awake: database did not answer:', error?.message || 'no count came back')
+    console.error('keep-awake: database did not answer:', error?.message || (count === 0 ? 'no rows visible' : 'no count came back'))
   } catch (err) {
     console.error('keep-awake: check failed:', err instanceof Error ? err.message : String(err))
   }
